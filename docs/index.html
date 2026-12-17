@@ -118,21 +118,21 @@
 <div class="wrap">
   <header>
     <h1>📘 Решебник. Алгебра 8 класс (Макарычев и др., 2024)</h1>
-    <p class="sub">Глава I. Рациональные дроби — работает полностью офлайн, без интернета.</p>
+    <p class="sub">Главы I–II (рациональные дроби, квадратные корни) — работает полностью офлайн, без интернета.</p>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" id="tabReshebnik">📖 Решебник (1–267)</button>
+    <button class="tab-btn active" id="tabReshebnik">📖 Решебник (1–467)</button>
     <button class="tab-btn" id="tabSolver">🧮 Решить новый пример</button>
   </div>
 
   <div id="reshebnikPanel">
     <div class="searchbar">
-      <input type="number" id="numInput" placeholder="Номер задания, например 27" min="1" max="267" autofocus>
+      <input type="number" id="numInput" placeholder="Номер задания, например 27" min="1" max="467" autofocus>
       <button id="goBtn">Показать решение</button>
     </div>
     <p class="range-note">
-      ✅ Глава I полностью решена: задания <b>1–267</b> (§1 «Рациональные дроби и их свойства», §2 «Сумма и разность дробей», §3 «Произведение и частное дробей», дополнительные упражнения к главе).
+      ✅ Готовы задания <b>1–467</b>: глава I (<b>1–267</b>: §1 «Рациональные дроби и их свойства», §2 «Сумма и разность дробей», §3 «Произведение и частное дробей», дополнительные упражнения к главе) и глава II (<b>268–467</b>: действительные числа, арифметический квадратный корень, уравнение x² = a, приближённые значения корня, функция y = √x, свойства корней, преобразования выражений с корнями, освобождение от иррациональности, двойные радикалы).
     </p>
     <div class="nav">
       <button class="ghost" id="prevBtn">← Предыдущее</button>
@@ -140,7 +140,7 @@
     </div>
 
     <div id="content">
-      <div class="empty">Введите номер задания из главы I (1–267) и нажмите «Показать решение».</div>
+      <div class="empty">Введите номер задания (1–467) и нажмите «Показать решение».</div>
     </div>
   </div>
 
@@ -163,7 +163,7 @@
     <div id="solverResult"></div>
   </div>
 
-  <footer>Учебник: Ю. Н. Макарычев и др. «Математика. Алгебра. 8 класс», 17-е изд., Просвещение, 2024.<br>Тексты заданий и ответы сверены с официальным изданием.</footer>
+  <footer>Номера заданий соответствуют учебнику Ю. Н. Макарычева и др. «Математика. Алгебра. 8 класс» (Просвещение, 2024). Условия заданий в приложение не включены.</footer>
 </div>
 
 <script src="data_ch1_sec1.js"></script>
@@ -171,6 +171,10 @@
 <script src="data_ch1_sec3.js"></script>
 <script src="data_ch1_sec4.js"></script>
 <script src="data_ch1_rest.js"></script>
+<script src="data_ch2_sec1.js"></script>
+<script src="data_ch2_sec2.js"></script>
+<script src="data_ch2_sec3.js"></script>
+<script src="data_ch2_sec4.js"></script>
 <script src="./pyodide/pyodide.js"></script>
 <script src="solver_bridge.js"></script>
 <script>
@@ -179,6 +183,10 @@ SEC1.forEach(x => solvedMap[x.num] = x);
 SEC2.forEach(x => solvedMap[x.num] = x);
 SEC3.forEach(x => solvedMap[x.num] = x);
 SEC4.forEach(x => solvedMap[x.num] = x);
+SEC5.forEach(x => solvedMap[x.num] = x);
+SEC6.forEach(x => solvedMap[x.num] = x);
+SEC7.forEach(x => solvedMap[x.num] = x);
+SEC8.forEach(x => solvedMap[x.num] = x);
 const restMap = {};
 REST.forEach(x => restMap[x.num] = x);
 
@@ -191,10 +199,40 @@ function esc(s){
   return d.innerHTML;
 }
 
+function secName(n){
+  const R = [
+    [54,'§1. Рациональные дроби и их свойства'],
+    [109,'§2. Сумма и разность дробей'],
+    [200,'§3. Произведение и частное дробей'],
+    [267,'Дополнительные упражнения к главе I'],
+    [284,'Глава II. Действительные числа'],
+    [288,'Повторение (глава I)'],
+    [308,'Глава II. Арифметический квадратный корень'],
+    [311,'Повторение'],
+    [317,'Глава II. Уравнение x² = a'],
+    [328,'Глава II. Арифметический квадратный корень (продолжение)'],
+    [341,'Глава II. Приближённые значения квадратного корня'],
+    [344,'Повторение'],
+    [361,'Глава II. Функция y = √x и её график'],
+    [381,'Глава II. Свойства арифметического квадратного корня'],
+    [385,'Повторение'],
+    [397,'Глава II. Квадратный корень из степени'],
+    [399,'Повторение'],
+    [411,'Глава II. Вынесение множителя из-под знака корня'],
+    [413,'Повторение'],
+    [432,'Глава II. Преобразование выражений с квадратными корнями'],
+    [436,'Повторение'],
+    [446,'Для тех, кто хочет знать больше: двойные радикалы'],
+    [999,'Дополнительные упражнения к главе II']
+  ];
+  for(const [max,name] of R) if(n <= max) return name;
+  return '';
+}
+
 function render(num){
   num = parseInt(num);
-  if(!num || num < 1 || num > 267){
-    content.innerHTML = '<div class="empty">Введите номер от 1 до 267.</div>';
+  if(!num || num < 1 || num > 467){
+    content.innerHTML = '<div class="empty">Введите номер от 1 до 467.</div>';
     return;
   }
   if(solvedMap[num]){
@@ -202,9 +240,9 @@ function render(num){
     content.innerHTML = `
       <div class="card">
         <span class="badge ok">✓ Решено полностью</span>
-        <h2><span class="num">№ ${x.num}.</span> ${x.num <= 54 ? '§1. Рациональные дроби и их свойства' : (x.num <= 109 ? '§2. Сумма и разность дробей' : (x.num <= 200 ? '§3. Произведение и частное дробей' : 'Дополнительные упражнения к главе I'))}</h2>
+        <h2><span class="num">№ ${x.num}.</span> ${secName(x.num)}</h2>
         <div class="label">Задание</div>
-        <div class="task">${esc(x.task)}</div>
+        <div class="task">${x.task ? esc(x.task) : "Условие смотрите в своём учебнике или тетради — ниже разбор задания под этим номером."}</div>
         <div class="label">Решение</div>
         <div class="solution">${esc(x.solution)}</div>
         ${x.odz ? `<div class="label">ОДЗ</div><div class="odz">${esc(x.odz)}</div>` : ''}
@@ -236,7 +274,7 @@ document.getElementById('prevBtn').addEventListener('click', () => {
 });
 document.getElementById('nextBtn').addEventListener('click', () => {
   let n = parseInt(input.value) || 0;
-  render(Math.min(267, n+1));
+  render(Math.min(467, n+1));
 });
 
 // ---- Tabs ----
